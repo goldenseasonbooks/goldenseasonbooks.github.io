@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuéntame · Rincón Dorado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Poppins:wght@500;600;700&display=swap">
+<style>
+/* Layout: dos pantallas en una página. Primero se elige el tema con botones grandes; después, una tarjeta enorme con la pregunta y dos botones abajo, para dos personas mirando el mismo teléfono.
+   Misma tipografía que el libro: Poppins para títulos y Atkinson Hyperlegible para el texto. Tonos cálidos: miel, ámbar y marrón. */
+:root {
+  --bg: #fcf7ef;
+  --card: #fffdf9;
+  --ink: #3a2a1d;
+  --soft: #7a6450;
+  --line: #ead9c2;
+  --honey: #c98a2b;
+  --honey-soft: #f6e6c8;
+  --btn: #8a4f1d;
+  --btn-ink: #fffaf2;
+  --display: "Poppins", "Segoe UI", system-ui, sans-serif;
+  --text: "Atkinson Hyperlegible", "Verdana", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1f1812; --card: #2a2119; --ink: #f6eadb; --soft: #c4ad94; --line: #463728;
+    --honey: #e9b866; --honey-soft: #3d2f1e; --btn: #e9b866; --btn-ink: #2a1c10; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1f1812; --card: #2a2119; --ink: #f6eadb; --soft: #c4ad94; --line: #463728;
+  --honey: #e9b866; --honey-soft: #3d2f1e; --btn: #e9b866; --btn-ink: #2a1c10; color-scheme: dark;
+}
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--text);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.app { max-width: 720px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 18px; padding-block: 20px 24px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; min-height: 48px; }
+.brand { font-family: var(--display); font-weight: 600; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+.brand b { color: var(--honey); font-weight: 700; }
+.count { font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--soft); font-variant-numeric: tabular-nums; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 7vw, 3rem); margin: 0; line-height: 1.05; }
+.how { margin: 8px 0 0; font-size: 1.2rem; line-height: 1.45; color: var(--soft); max-width: 36ch; }
+
+/* pantalla de temas */
+.topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.topic {
+  text-align: left; cursor: pointer; background: var(--card); color: var(--ink);
+  border: 2px solid var(--line); border-radius: 18px; padding: 18px 18px 16px; min-height: 104px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+}
+.topic strong { font: 600 1.3rem/1.2 var(--display); }
+.topic span { font-size: 1rem; color: var(--soft); }
+.topic:hover { border-color: var(--honey); }
+.topic:last-child { grid-column: 1 / -1; }
+.topic.all { grid-column: 1 / -1; background: var(--honey-soft); border-color: var(--honey); min-height: 84px; }
+@media (max-width: 380px) { .topics { grid-template-columns: 1fr; } }
+
+/* pantalla de preguntas */
+.card {
+  flex: 1; min-height: 280px; background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 20px;
+  padding: 32px 24px; text-align: center;
+}
+.tag { font-family: var(--display); font-weight: 600; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--btn); background: var(--honey-soft); padding: 6px 14px; border-radius: 999px; }
+:root[data-theme="dark"] .tag { color: var(--honey); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tag { color: var(--honey); } }
+.q { font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 5.8vw, 2.7rem); line-height: 1.25; margin: 0; text-wrap: balance; max-width: 22ch; }
+.q.swap { animation: in 0.35s ease; }
+@keyframes in { from { opacity: 0.2; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .q.swap { animation: none; } }
+.nav { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
+.nav button { font: 700 1.35rem var(--display); min-height: 72px; border-radius: 18px; cursor: pointer; }
+.prev { background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
+.next { background: var(--btn); color: var(--btn-ink); border: 2px solid var(--btn); }
+.prev:disabled { opacity: 0.35; cursor: default; }
+.back { font: 600 1.1rem var(--display); color: var(--ink); background: transparent; border: 2px solid var(--line);
+  border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--honey); outline-offset: 3px; }
+footer { text-align: center; font-size: 0.95rem; color: var(--soft); }
+</style>
+</head>
+<body>
+
+
+<div class="app">
+  <header>
+    <span class="brand"><b>Rincón Dorado</b> · Golden Season</span>
+    <button class="back" id="back" type="button" hidden>← Temas</button>
+    <span class="count" id="count" aria-live="polite" hidden></span>
+  </header>
+
+  <section id="home">
+    <h1>Cuéntame</h1>
+    <p class="how">Elijan un tema y conversen. Responde uno, después el otro. No hay respuestas equivocadas.</p>
+  </section>
+  <section class="topics" id="topics" aria-label="Temas"></section>
+
+  <main class="card" id="play" hidden>
+    <span class="tag" id="tag"></span>
+    <p class="q" id="q"></p>
+  </main>
+  <nav class="nav" id="nav" hidden>
+    <button class="prev" id="prev" type="button">Anterior</button>
+    <button class="next" id="next" type="button">Siguiente</button>
+  </nav>
+
+  <footer>Un regalo de Golden Season para conversar en familia.</footer>
+</div>
+
+<script>
+const TEMAS = [
+  ['ninez', 'Tu niñez', 'Juegos, escuela y travesuras'],
+  ['mesa', 'La mesa', 'Comidas, recetas y sabores'],
+  ['musica', 'Música y domingos', 'Canciones y días libres'],
+  ['trabajo', 'Trabajo y paseos', 'Oficios, viajes y fiestas'],
+  ['gustos', 'Tus gustos', 'Colores, animales y flores'],
+  ['imagina', 'Imagina', 'Preguntas para soñar un rato'],
+  ['familia', 'Entre nosotros', 'Consejos y recuerdos juntos'],
+];
+const QS = [
+ ['ninez', '¿Cuál era tu juego favorito de niño?'],
+ ['ninez', '¿Qué travesura hiciste de niño que todavía te hace reír?'],
+ ['ninez', '¿Cómo era la casa donde creciste?'],
+ ['ninez', '¿Qué querías ser de grande cuando eras niño?'],
+ ['ninez', '¿Cuál era tu golosina favorita?'],
+ ['ninez', '¿Tenías un apodo? ¿Quién te lo puso?'],
+ ['ninez', '¿Qué hacías en las vacaciones de la escuela?'],
+ ['ninez', '¿Cómo era tu mejor amigo o amiga de la infancia?'],
+ ['ninez', '¿Qué juguete te hubiera gustado tener?'],
+ ['ninez', '¿A qué jugabas en la calle con los vecinos?'],
+ ['ninez', '¿Cuál era tu materia favorita en la escuela?'],
+ ['ninez', '¿Qué maestro o maestra recuerdas con cariño?'],
+ ['ninez', '¿Cómo ibas a la escuela: caminando, en bus, en bicicleta?'],
+ ['ninez', '¿Qué llevabas para comer en el recreo?'],
+ ['ninez', '¿Eras de portarte bien o de hacer lío en clase?'],
+ ['ninez', '¿Qué es lo más difícil que aprendiste a hacer?'],
+ ['mesa', '¿Qué comida te recuerda a tu casa?'],
+ ['mesa', '¿Cuál es tu plato favorito de todos los tiempos?'],
+ ['mesa', '¿Quién te enseñó a cocinar algo rico?'],
+ ['mesa', '¿Qué postre podrías comer todos los días?'],
+ ['mesa', '¿Hay alguna comida que no te guste nada?'],
+ ['mesa', '¿Qué receta te gustaría que aprendamos juntos?'],
+ ['mesa', '¿Prefieres lo dulce o lo salado?'],
+ ['mesa', '¿Cuál es el mejor desayuno del mundo?'],
+ ['mesa', '¿Qué fruta te gusta más?'],
+ ['mesa', '¿Café, té o chocolate caliente?'],
+ ['mesa', '¿Qué comida preparabas para las fiestas?'],
+ ['musica', '¿Qué canción te pone de buen humor?'],
+ ['musica', '¿Qué canción bailarías ahora mismo?'],
+ ['musica', '¿Quién era tu cantante favorito de joven?'],
+ ['musica', '¿Sabes tocar algún instrumento? ¿Cuál te gustaría tocar?'],
+ ['musica', '¿Qué canción te sabes de memoria?'],
+ ['musica', '¿Prefieres cantar en la ducha o en una fiesta?'],
+ ['trabajo', '¿Cuál fue tu primer trabajo?'],
+ ['trabajo', '¿Qué fue lo primero que compraste con tu propio dinero?'],
+ ['trabajo', '¿De qué trabajo estás más orgulloso u orgullosa?'],
+ ['trabajo', '¿Qué trabajo te hubiera gustado probar?'],
+ ['trabajo', '¿Quién te enseñó a trabajar bien?'],
+ ['trabajo', '¿Qué es algo que sabes hacer muy bien con las manos?'],
+ ['musica', '¿Qué hacías los domingos?'],
+ ['musica', '¿Cuál es tu plan perfecto para un día libre?'],
+ ['musica', '¿Prefieres un día de sol o un día de lluvia? ¿Por qué?'],
+ ['musica', '¿Te gusta más la mañana o la noche?'],
+ ['musica', '¿Qué es lo que más te gusta hacer en casa?'],
+ ['musica', '¿Cuál es tu rincón favorito de la casa?'],
+ ['musica', '¿Qué programa de radio o televisión no te perdías?'],
+ ['musica', '¿Qué película viste más de una vez?'],
+ ['trabajo', '¿Cuál es el lugar más lindo que conociste?'],
+ ['trabajo', '¿Cuál fue tu primer viaje largo?'],
+ ['trabajo', '¿Prefieres la playa, el campo o la ciudad?'],
+ ['trabajo', '¿A qué lugar te gustaría volver?'],
+ ['trabajo', '¿Qué lugar te gustaría conocer algún día?'],
+ ['trabajo', '¿Alguna vez te perdiste en un paseo? ¿Cómo terminó?'],
+ ['trabajo', '¿Cuál fue la mejor fiesta a la que fuiste?'],
+ ['gustos', '¿Tuviste alguna mascota? ¿Cómo se llamaba?'],
+ ['gustos', '¿Perros o gatos?'],
+ ['gustos', '¿Qué animal te gustaría ser por un día?'],
+ ['gustos', '¿Cuál es tu flor favorita?'],
+ ['gustos', '¿Alguna vez cuidaste una huerta o un jardín?'],
+ ['gustos', '¿Qué animal te da un poco de miedo?'],
+ ['gustos', '¿Cuál es tu color favorito?'],
+ ['gustos', '¿Qué olor te pone contento?'],
+ ['gustos', '¿Qué estación del año prefieres?'],
+ ['gustos', '¿Qué te hace reír siempre?'],
+ ['gustos', '¿Cuál es tu palabra favorita?'],
+ ['gustos', '¿Qué juego de mesa o de cartas te gusta?'],
+ ['gustos', '¿Qué deporte te gusta mirar o jugar?'],
+ ['gustos', '¿Qué ropa usabas cuando querías verte elegante?'],
+ ['gustos', '¿Qué objeto guardas con mucho cariño?'],
+ ['gustos', '¿Qué regalo te hizo muy feliz?'],
+ ['imagina', 'Si pudieras tener un superpoder, ¿cuál elegirías?'],
+ ['imagina', 'Si ganaras un premio, ¿qué harías primero?'],
+ ['imagina', 'Si pudieras cenar con alguien famoso, ¿con quién sería?'],
+ ['imagina', 'Si fueras dueño de una tienda, ¿qué venderías?'],
+ ['imagina', 'Si pudieras aprender algo nuevo mañana, ¿qué sería?'],
+ ['imagina', 'Si tu vida fuera una película, ¿cómo se llamaría?'],
+ ['imagina', 'Si pudieras volar, ¿adónde irías primero?'],
+ ['imagina', 'Si fueras cocinero de un restaurante, ¿cuál sería tu plato estrella?'],
+ ['imagina', 'Si pudieras inventar algo, ¿qué inventarías?'],
+ ['imagina', 'Si tuvieras que vivir en una sola estación del año, ¿cuál sería?'],
+ ['familia', '¿Qué consejo le darías a alguien de 15 años?'],
+ ['familia', '¿Cuál es el mejor consejo que te dieron?'],
+ ['familia', '¿Qué es lo más importante en una amistad?'],
+ ['familia', '¿Qué te gustaría que nunca se pierda en la familia?'],
+ ['familia', '¿Qué cosa sencilla te hace feliz?'],
+ ['familia', '¿Qué aprendiste de tus errores?'],
+ ['familia', '¿Cuál es tu secreto para estar de buen humor?'],
+ ['familia', '¿Qué te gusta hacer cuando estamos juntos?'],
+ ['familia', '¿Qué recuerdo lindo tienes de nosotros dos?'],
+ ['familia', '¿En qué nos parecemos tú y yo?'],
+ ['familia', '¿Qué te gustaría que hagamos la próxima vez que nos veamos?'],
+ ['familia', '¿Qué cosa te sorprende de los jóvenes de hoy?'],
+ ['familia', '¿Qué cosa de antes te gustaría que volviera?'],
+ ['familia', '¿Qué cosa de hoy te parece un gran invento?'],
+ ['familia', 'Cuéntame un chiste o una adivinanza que sepas.'],
+ ['familia', '¿Qué palabra usabas de joven que hoy ya no se usa?'],
+ ['familia', '¿Cuál es tu dicho o frase favorita para darnos ánimo?'],
+ ['familia', '¿Qué te gustaría que yo aprenda de ti?'],
+ ['familia', '¿Qué es lo que más te gusta de nuestra familia?'],
+ ['familia', '¿Qué pregunta te gustaría hacerme a mí?']
+];
+
+const $ = (id) => document.getElementById(id);
+let tema = null, order = [], pos = 0;
+
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function idsDe(t) { return QS.map((q, i) => [q[0], i]).filter(([k]) => t === 'todo' || k === t).map(([, i]) => i); }
+function nombre(t) { return t === 'todo' ? 'De todo un poco' : TEMAS.find(x => x[0] === t)[1]; }
+
+function pintarTemas() {
+  const box = $('topics'); box.innerHTML = '';
+  const mk = (key, title, sub, cls) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'topic' + (cls ? ' ' + cls : '');
+    b.innerHTML = `<strong>${title}</strong><span>${sub}</span>`;
+    b.addEventListener('click', () => empezar(key)); box.appendChild(b);
+  };
+  mk('todo', 'De todo un poco', 'Preguntas de todos los temas, mezcladas', 'all');
+  TEMAS.forEach(([k, t, s]) => mk(k, t, s));
+}
+
+function vista(jugando) {
+  $('home').hidden = jugando; $('topics').hidden = jugando;
+  $('play').hidden = !jugando; $('nav').hidden = !jugando;
+  $('back').hidden = !jugando; $('count').hidden = !jugando;
+}
+function empezar(t) { tema = t; order = shuffle(idsDe(t)); pos = 0; vista(true); show(false); window.scrollTo(0, 0); }
+function show(anim) {
+  const [k, q] = QS[order[pos]];
+  const el = $('q'); el.textContent = q;
+  $('tag').textContent = tema === 'todo' ? nombre(k) : nombre(tema);
+  $('count').textContent = `${pos + 1} de ${order.length}`;
+  $('prev').disabled = pos === 0;
+  $('next').textContent = pos === order.length - 1 ? 'Elegir otro tema' : 'Siguiente';
+  if (anim) { el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }
+}
+function next() { if (pos === order.length - 1) { vista(false); return; } pos++; show(true); }
+function prev() { if (pos > 0) { pos--; show(true); } }
+
+$('next').addEventListener('click', next);
+$('prev').addEventListener('click', prev);
+$('back').addEventListener('click', () => vista(false));
+document.addEventListener('keydown', (e) => {
+  if ($('play').hidden) return;
+  if (e.key === 'ArrowRight') next();
+  if (e.key === 'ArrowLeft') prev();
+});
+pintarTemas(); vista(false);
+</script>
+
+</body>
+</html>

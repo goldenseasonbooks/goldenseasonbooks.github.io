@@ -1,0 +1,15 @@
+:root{--bg:#fcf7ef;--card:#fffdf9;--ink:#3a2a1d;--soft:#7a6450;--line:#ead9c2;--honey:#c98a2b;--honey-soft:#f6e6c8;--btn:#8a4f1d;--btn-ink:#fffaf2;
+--display:"Poppins","Segoe UI",system-ui,sans-serif;--text:"Atkinson Hyperlegible",Verdana,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text)}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 40px}
+.brand{font:600 .95rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}.brand b{color:var(--honey)}
+h1{font:700 clamp(2.1rem,7vw,3rem)/1.08 var(--display);margin:14px 0 10px}
+p{font-size:1.25rem;line-height:1.5;color:var(--soft);margin:0 0 18px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:22px;padding:22px;margin:16px 0}
+.card:hover{border-color:var(--honey)}.tag{display:inline-block;font:600 .85rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--btn);background:var(--honey-soft);padding:6px 12px;border-radius:999px}
+.card h2{font:700 1.7rem var(--display);margin:12px 0 6px}.card p{margin:0 0 16px;font-size:1.15rem}
+.btn{display:inline-block;font:700 1.3rem var(--display);background:var(--btn);color:var(--btn-ink);border-radius:16px;padding:16px 22px;text-decoration:none;text-align:center}
+.steps{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 22px;margin:18px 0}
+.steps li{font-size:1.15rem;line-height:1.5;margin:6px 0}
+footer{margin-top:30px;text-align:center;color:var(--soft);font-size:1rem}
+a:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
