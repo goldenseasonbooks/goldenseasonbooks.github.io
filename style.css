@@ -9,7 +9,7 @@ p{font-size:1.25rem;line-height:1.5;color:var(--soft);margin:0 0 18px}
 .card:hover{border-color:var(--honey)}.tag{display:inline-block;font:600 .85rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--btn);background:var(--honey-soft);padding:6px 12px;border-radius:999px}
 .card h2{font:700 1.7rem var(--display);margin:12px 0 6px}.card p{margin:0 0 16px;font-size:1.15rem}
 .btn{display:inline-block;font:700 1.3rem var(--display);background:var(--btn);color:var(--btn-ink);border-radius:16px;padding:16px 22px;text-decoration:none;text-align:center}
-.steps{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 22px;margin:18px 0}
+.steps{padding-left:44px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 22px;margin:18px 0}
 .steps li{font-size:1.15rem;line-height:1.5;margin:6px 0}
 footer{margin-top:30px;text-align:center;color:var(--soft);font-size:1rem}
 a:focus-visible{outline:3px solid var(--honey);outline-offset:3px}
